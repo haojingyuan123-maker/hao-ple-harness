@@ -1,0 +1,20 @@
+# PLE 条目声明 —— 字段口径见官方指南 https://ple-bench.com/competition/guide
+# 注意：仓库内禁止放任何 API key；模型地址与 key 由评测方经环境变量注入。
+
+name: hao-ple-harness # TODO: 条目名定版
+
+# 目标赞助模型（提交 Stage 2 时必须是 google-cloud/<id> 之一）。
+# 本地开发/生成 artifacts 可用任意自有模型，提交前改回目标模型不算违规（须在 Writeup 注明）。
+# TODO: M3 跨模型对比后定版（候选：claude-opus-5-5 / gemini-4-argon / gemini-3.8-flash 等）
+model_api: google-cloud/claude-opus-5-5
+
+# 构建时跑一次（root、有网络）；{src} 展开为 /opt/harness/src。构建后只保留 /opt/harness（≤2 GiB）。
+install: >-
+  uv venv --python 3.12 /opt/harness/venv
+  && uv pip install --python /opt/harness/venv/bin/python -r {src}/requirements.txt
+
+# 启动命令：须在 120 秒内绑定 0.0.0.0:$PORT 并接受 WebSocket 连接。
+serve: /opt/harness/venv/bin/python {src}/serve.py
+
+env: # 可选，非敏感字符串配置，原样透传到运行时
+  LOG_LEVEL: "info"

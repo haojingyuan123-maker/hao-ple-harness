@@ -1,0 +1,5 @@
+# install 阶段安装到 /opt/harness/venv 的依赖（运行时禁止再下载）。
+# 保持最小：协议层只需要 websockets；模型调用走标准库或 httpx（二选一，定版时删冗余）。
+websockets>=12.0
+httpx>=0.27
+# TODO(定版): 如引入 pydantic / mcp 官方 SDK 等，在此锁定版本并说明用途。

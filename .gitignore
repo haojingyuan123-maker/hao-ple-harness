@@ -1,0 +1,8 @@
+.env
+*.key
+__pycache__/
+.venv/
+venv/
+*.log
+.DS_Store
+# artifacts/ 必须随提交入库，不要忽略它。
